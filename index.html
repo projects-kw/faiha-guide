@@ -915,6 +915,7 @@ body{min-height:100vh;display:flex;flex-direction:column}main.wrap{flex:1;width:
 </main>
 <footer class="foot"><div class="wrap">
   <div class="fb"><img src="logo_fhc.png" alt=""><div><b>مدينة الفيحاء الصحية</b>محافظة العاصمة · دولة الكويت</div></div>
+  <a href="portal.html" id="portal-link">دخول أعضاء اللجان ←</a>
 </div></footer>
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="معرض الصور">
   <button type="button" id="lb-x">إغلاق ✕</button>
@@ -922,6 +923,7 @@ body{min-height:100vh;display:flex;flex-direction:column}main.wrap{flex:1;width:
   <div id="lb-cap"></div>
 </div>
 
+<script src="fb-config.js"></script>
 <script>
 /* نسخة عرض ثابتة (GitHub Pages): بلا حفظ مشترك ولا صلاحيات تحرير */
 window.claude={use:async()=>null};
@@ -2078,10 +2080,15 @@ function ideasRender(){const L=$('#wk-list');L.innerHTML='';const base=ideas.fil
   const CB=$('#fb-cats');Object.entries(ICAT).forEach(([k,[n,ex]])=>{const b=el('button','fbcat');b.type='button';b.setAttribute('role','radio');b.dataset.k=k;const t=el('b');t.textContent=n;b.append(t);if(ex){const sm=el('small');sm.textContent=ex;b.append(sm)}b.onclick=()=>{fbCat=k;pc();wa()};CB.append(b)});const pc=()=>CB.querySelectorAll('.fbcat').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===fbCat));pc();
   const text=()=>['*'+g('type')+' – دليل الفيحاء*','التصنيف: '+ICAT[fbCat][0]+(ICAT[fbCat][2]!=null?' ('+uName(ICAT[fbCat][2])+')':''),g('text'),g('block')?'القطعة: '+g('block'):'',g('name')?'الاسم: '+g('name'):''].filter(Boolean).join('\n');
   const wa=()=>{$('#fb-wa').href='https://wa.me/'+FB_WA+'?text='+encodeURIComponent(text())};
-  const open=()=>{M.hidden=false;msg.textContent='';$('#fb-uwrap').hidden=$('#fb-save').hidden=!fbCan;wa();$('#fb-text').focus()},close=()=>{M.hidden=true};
+  const open=()=>{M.hidden=false;msg.textContent='';$('#fb-uwrap').hidden=!fbCan;$('#fb-save').hidden=false;if(!fbCan)$('#fb-save').textContent='أرسل إلى اللجان';wa();$('#fb-text').focus()},close=()=>{M.hidden=true};
   $('#fbbtn').onclick=open;$('#fb-x').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)close()});
   F.addEventListener('input',wa);$('#fb-wa').addEventListener('click',e=>{if(!g('text')){e.preventDefault();msg.textContent='اكتب نص الاقتراح أولاً.';$('#fb-text').focus()}else msg.textContent='فُتح واتساب برسالة جاهزة. اضغط «إرسال» هناك.'});
-  F.onsubmit=async e=>{e.preventDefault();if(!fbCan)return;const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:g('type'),cat:fbCat,text:g('text'),block:g('block')?+g('block'):null,u:ICAT[fbCat][2],from:g('u')===''?null:+g('u'),name:g('name'),at:today(),st:'new',pr:'n'};
+  F.onsubmit=async e=>{e.preventDefault();if(!fbCan){const tx=g('text');if(tx.length<3){msg.textContent='اكتب نص الاقتراح أولاً.';$('#fb-text').focus();return}
+      const sv=v=>v==null||v===''?{nullValue:null}:typeof v==='number'?{integerValue:String(v)}:{stringValue:String(v)},C=window.FB_CONFIG,b=$('#fb-save');
+      if(!C){msg.textContent='تعذر الإرسال. أرسله عبر واتساب.';return}b.disabled=true;
+      try{const r=await fetch('https://firestore.googleapis.com/v1/projects/'+C.projectId+'/databases/(default)/documents/ideas?key='+C.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{type:sv(g('type')),cat:sv(fbCat),text:sv(tx.slice(0,1400)),block:sv(g('block')?+g('block'):null),name:sv(g('name')),u:sv(ICAT[fbCat][2]),st:sv('new'),pr:sv('n'),at:sv(today())}})});if(!r.ok)throw 0;
+        $('#fb-text').value='';wa();msg.textContent='وصل اقتراحك إلى اللجنة المختصة. شكراً لك.'}catch(er){msg.textContent='تعذر الإرسال. أرسله عبر واتساب.'}b.disabled=false;return}
+    const it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:g('type'),cat:fbCat,text:g('text'),block:g('block')?+g('block'):null,u:ICAT[fbCat][2],from:g('u')===''?null:+g('u'),name:g('name'),at:today(),st:'new',pr:'n'};
     try{if(fbLocal){ideas.push({...it,owner:'local'});localStorage.setItem('faiha-ideas',JSON.stringify(ideas))}else await ideaPut(fbUid,items=>items.push(it));
       $('#fb-text').value='';wa();msg.textContent='حُفظ اقتراحك في صندوق الاقتراحات. شكراً لك.';if(!$('#cr-v-work').hidden)wkRender()}
     catch(er){msg.textContent='تعذر الحفظ في الصندوق. أرسله عبر واتساب.'}};
