@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة اللجان – مدينة الفيحاء الصحية</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#fff;--page:#eff3fa;--soft:#f3f6fc;--ink:#101733;--muted:#566080;--line:#e1e6f0;--navy:#17275f;--brand:#243c94;--tint:#e8edfb;--green:#4f8a17;--gold:#8ccc3c;--danger:#b91c22;--amber:#7a5200}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.35}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{background:var(--brand);color:#fff;border-bottom:3px solid var(--gold)}.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.top img{width:42px;height:42px;border-radius:50%;background:#fff;padding:3px}.top h1{font-size:1.1rem}.top small{display:block;opacity:.8;font-size:.78rem}
+.top .me{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:.86rem;text-align:end}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--brand)}.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{background:var(--navy)}.btn.g{background:var(--green);border-color:var(--green);color:#fff}.btn.d{color:var(--danger)}.btn.s{padding:4px 10px;font-size:.82rem}.btn:disabled{opacity:.5;cursor:default}
+.top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px -18px rgba(16,23,51,.5)}
+.auth{max-width:440px;margin:40px auto}.auth h2{color:var(--navy);margin-bottom:4px}.auth p{color:var(--muted);margin:0 0 14px}
+form{display:grid;gap:10px}label{display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--soft);font-size:.95rem;width:100%;min-width:0}textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(140,204,60,.6);outline-offset:1px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.wide{grid-column:1/-1}
+.msg{font-size:.88rem;color:var(--danger);min-height:1.2em;margin:0}.msg.ok{color:var(--green)}.link{background:none;border:0;color:var(--brand);cursor:pointer;text-decoration:underline;padding:0;font-size:.88rem}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600;font-size:.9rem;display:flex;gap:6px;align-items:center}nav.tabs button[aria-current]{background:var(--brand);border-color:var(--brand);color:#fff}
+nav.tabs b{background:var(--danger);color:#fff;border-radius:99px;font-size:.72rem;padding:0 7px;line-height:1.6}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}.tile b{display:block;font-size:1.5rem;color:var(--brand);font-variant-numeric:tabular-nums}.tile span{font-size:.84rem;color:var(--muted)}.tile.late b{color:var(--danger)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.bar select,.bar input{width:auto;background:#fff;padding:7px 10px}.bar .sp{flex:1}
+.row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+.row h4{font-size:1rem}.row .meta{color:var(--muted);font-size:.86rem}.row .body{white-space:pre-wrap;font-size:.92rem;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.row .body b{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.row .side{display:flex;flex-direction:column;gap:6px;align-items:stretch}.row .side select{background:#fff;padding:5px 8px;font-size:.86rem}.row.late{border-inline-start:4px solid var(--danger)}
+.pill{display:inline-block;border-radius:999px;padding:0 10px;font-size:.78rem;background:var(--soft);color:var(--muted);margin-inline-end:4px}.pill.r{background:#fde8e8;color:var(--danger)}.pill.y{background:#fff4d6;color:var(--amber)}.pill.gr{background:#e3f3cf;color:#33600c}.pill.b{background:var(--tint);color:var(--brand)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+h3.sec{font-size:1rem;color:var(--navy);margin:18px 0 8px}.hint{color:var(--muted);font-size:.86rem;margin:0 0 10px}
+.pb{height:8px;border-radius:99px;background:#e1e6f0;overflow:hidden;display:flex;margin:6px 0 12px}.pb i{display:block;height:100%}.pb .d{background:var(--gold)}.pb .p{background:#f0c24b}
+details.cr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}details.cr>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;gap:10px;align-items:baseline;font-weight:600}details.cr>summary::-webkit-details-marker{display:none}details.cr>summary small{margin-inline-start:auto;flex:none;color:var(--muted);font-weight:400}
+.rq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 14px;border-top:1px solid var(--line)}.rq .no{background:var(--tint);color:var(--brand);border-radius:8px;padding:0 8px;font-weight:700;font-size:.84rem;height:fit-content}.rq .ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rq .ctl select,.rq .ctl input{width:auto;padding:4px 8px;font-size:.84rem;background:#fff}.rq .ctl input{flex:1 1 160px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="logo_fhc.png" alt="">
+  <div><h1>بوابة اللجان</h1><small>مدينة الفيحاء الصحية · محافظة العاصمة</small></div>
+  <div class="me" id="me" hidden><span id="me-t"></span><button class="btn s" id="out" type="button">خروج</button></div>
+  <a class="btn s" href="./" id="back" style="margin-inline-start:auto">الموقع العام</a>
+</div></header>
+<main class="wrap" id="app"></main>
+<script src="criteria.js"></script>
+<script src="fb-config.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const U=CR.u,uName=u=>u==null||U[u]==null?'عام':(u<8?'اللجنة ':'')+U[u];
+const ROLE={admin:'مدير الموقع',president:'الرئيس العام',chair:'رئيس لجنة',member:'عضو لجنة'};
+const TST={todo:'لم تبدأ',doing:'قيد التنفيذ',done:'منجزة'},CST={none:'لم يبدأ',prog:'جارٍ العمل',done:'منجز'},IST={new:'جديد',doing:'قيد الدراسة',done:'نُفّذ',no:'مرفوض'},IPR={n:'عادي',m:'مهم',u:'عاجل'};
+const ICAT={h:['الصحة',0],e:['البيئة والنظافة',1],s:['الأنشطة والمجتمع',2],d:['التعليم والمدارس',3],k:['الأمن والسلامة',5],r:['الطرق والمرافق',7],w:['الموقع والتطبيق',9],o:['أخرى',null]};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const adate=d=>d?new Date(d+'T12:00').toLocaleDateString('ar-KW-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
+const DEMO=new URLSearchParams(location.search).has('demo');
+const ERR={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/invalid-email':'البريد غير صحيح.','auth/email-already-in-use':'هذا البريد مسجّل من قبل. سجّل الدخول.','auth/weak-password':'كلمة المرور ضعيفة. اكتب 8 أحرف على الأقل.','auth/too-many-requests':'محاولات كثيرة. انتظر قليلاً ثم حاول.','auth/network-request-failed':'تعذر الاتصال بالإنترنت.','permission-denied':'ليست لديك صلاحية لهذا الإجراء.'};
+const emsg=e=>ERR[e&&e.code]||ERR[String(e&&e.code).replace('firestore/','')]||(e&&e.message)||'حدث خطأ. حاول مرة أخرى.';
+
+/* ---------- طبقة البيانات: Firebase أو وضع تجريبي محلي ---------- */
+let api;
+async function makeApi(){
+  if(window.FB_CONFIG&&!DEMO){
+    const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+    const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+    const app=initializeApp(window.FB_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app);
+    return {demo:false,
+      onAuth:cb=>A.onAuthStateChanged(auth,async u=>{if(!u)return cb(null);try{const s=await F.getDoc(F.doc(db,'users',u.uid));cb(s.exists()?{id:u.uid,...s.data()}:{id:u.uid,email:u.email,status:'noprofile'})}catch(e){cb({id:u.uid,email:u.email,status:'noprofile'})}}),
+      login:(e,p)=>A.signInWithEmailAndPassword(auth,e,p),
+      register:async d=>{const c=await A.createUserWithEmailAndPassword(auth,d.email,d.password);await F.setDoc(F.doc(db,'users',c.user.uid),{name:d.name,email:d.email,u:d.u,role:d.role,status:'pending',at:today()})},
+      profile:async d=>{const u=auth.currentUser;await F.setDoc(F.doc(db,'users',u.uid),{name:d.name,email:u.email,u:d.u,role:d.role,status:'pending',at:today()})},
+      reset:e=>A.sendPasswordResetEmail(auth,e),logout:()=>A.signOut(auth),
+      list:async c=>(await F.getDocs(F.collection(db,c))).docs.map(d=>({id:d.id,...d.data()})),
+      add:async(c,d)=>(await F.addDoc(F.collection(db,c),d)).id,
+      set:(c,id,d)=>F.setDoc(F.doc(db,c,id),d,{merge:true}),del:(c,id)=>F.deleteDoc(F.doc(db,c,id))};
+  }
+  /* وضع تجريبي: كل شيء في هذا المتصفح فقط */
+  const K='faiha-portal-demo',load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}},save=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+  let D=load(),cbs=[];D.users=D.users||{};D.cur=D.cur||null;['tasks','meetings','crit','ideas'].forEach(c=>D[c]=D[c]||{});
+  const fire=()=>cbs.forEach(cb=>cb(D.cur&&D.users[D.cur]?{id:D.cur,...D.users[D.cur]}:null)),rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  return {demo:true,onAuth:cb=>{cbs.push(cb);setTimeout(fire,0)},
+    login:async(e,p)=>{const id=Object.keys(D.users).find(k=>D.users[k].email===e&&D.users[k].pw===p);if(!id)throw {code:'auth/invalid-credential'};D.cur=id;save(D);fire()},
+    register:async d=>{if(Object.values(D.users).some(u=>u.email===d.email))throw {code:'auth/email-already-in-use'};const id='u'+rid(),first=!Object.keys(D.users).length;D.users[id]={name:d.name,email:d.email,pw:d.password,u:d.u,role:first?'admin':d.role,status:first?'active':'pending',at:today()};D.cur=id;save(D);fire()},
+    profile:async()=>{},reset:async()=>{},logout:async()=>{D.cur=null;save(D);fire()},
+    list:async c=>Object.entries(D[c]||{}).map(([id,v])=>{const {pw,...r}=v;return {id,...r}}),
+    add:async(c,d)=>{const id=rid();D[c][id]=d;save(D);return id},set:async(c,id,d)=>{D[c][id]={...(D[c][id]||{}),...d};save(D);if(c==='users')fire()},del:async(c,id)=>{delete D[c][id];save(D)}};
+}
+
+/* ---------- الحالة ---------- */
+let me=null,tab='home',S={users:[],tasks:[],meetings:[],crit:{},ideas:[]},F={u:'',st:'',q:''};
+const isLead=()=>me&&(me.role==='admin'||me.role==='president'),isChair=()=>me&&me.role==='chair',canU=u=>isLead()||(isChair()&&me.u===u),canManage=()=>isLead()||isChair();
+async function loadAll(){const [users,tasks,meetings,crit,ideas]=await Promise.all(['users','tasks','meetings','crit','ideas'].map(c=>api.list(c).catch(()=>[])));S.users=users;S.tasks=tasks;S.meetings=meetings;S.ideas=ideas;S.crit={};crit.forEach(c=>{const m=/^r(\d+)$/.exec(c.id);if(m)S.crit[+m[1]]=c})}
+const A=$('#app');
+function busy(btn,fn){return async e=>{if(e)e.preventDefault();btn.disabled=true;try{await fn()}finally{btn.disabled=false}}}
+function field(F0,id,label,tag,attrs,wide,val){const l=el('label',wide?'wide':'');l.append(label);const i=el(tag);i.id=id;Object.assign(i,attrs||{});if(val!=null)i.value=val;l.append(i);F0.append(l);return i}
+function uSelect(sel,any,val){if(any)sel.append(new Option(any,''));U.forEach((n,u)=>{if(u!==8)sel.append(new Option(uName(u),u))});if(val!=null)sel.value=val;return sel}
+
+/* ---------- الدخول والتسجيل ---------- */
+function vSetup(){A.innerHTML='';const c=el('div','card auth');c.append(el('h2',null,'البوابة قيد الإعداد'),el('p',null,'بوابة اللجان ستُفتح قريباً لأعضاء لجان مدينة الفيحاء الصحية.'));const a=el('a','btn p','العودة إلى الموقع العام');a.href='./';c.append(a);A.append(c)}
+function vAuth(mode){A.innerHTML='';$('#me').hidden=true;$('#back').hidden=false;const c=el('div','card auth'),f=el('form'),msg=el('p','msg');
+  if(api.demo){const d=el('p','pill y','وضع تجريبي: البيانات تُحفظ في هذا المتصفح فقط');d.style.cssText='display:block;margin-bottom:10px;padding:4px 10px';c.append(d)}
+  if(mode==='reg'){c.append(el('h2',null,'حساب جديد'),el('p',null,'بعد التسجيل يبقى حسابك قيد المراجعة حتى يعتمده رئيس لجنتك أو إدارة البوابة.'));
+    const n=field(f,'r-n','الاسم الكامل','input',{required:true,maxLength:80,autocomplete:'name'}),e=field(f,'r-e','البريد الإلكتروني','input',{type:'email',required:true,autocomplete:'email'}),p=field(f,'r-p','كلمة المرور (8 أحرف على الأقل)','input',{type:'password',required:true,minLength:8,autocomplete:'new-password'});
+    const u=uSelect(field(f,'r-u','اللجنة','select',{required:true}),'— اختر لجنتك —'),r=field(f,'r-r','الصفة','select');r.append(new Option('عضو لجنة','member'),new Option('رئيس لجنة','chair'));
+    const b=el('button','btn p','إنشاء الحساب');b.type='submit';f.append(b,msg);f.onsubmit=busy(b,async()=>{msg.textContent='';try{await api.register({name:n.value.trim(),email:e.value.trim(),password:p.value,u:+u.value,role:r.value})}catch(x){msg.textContent=emsg(x)}});
+    const l=el('button','link','عندك حساب؟ سجّل الدخول');l.type='button';l.onclick=()=>vAuth('in');c.append(f,l)}
+  else{c.append(el('h2',null,'تسجيل الدخول'),el('p',null,'لأعضاء لجان مدينة الفيحاء الصحية.'));
+    const e=field(f,'l-e','البريد الإلكتروني','input',{type:'email',required:true,autocomplete:'email'}),p=field(f,'l-p','كلمة المرور','input',{type:'password',required:true,autocomplete:'current-password'});
+    const b=el('button','btn p','دخول');b.type='submit';f.append(b,msg);f.onsubmit=busy(b,async()=>{msg.textContent='';try{await api.login(e.value.trim(),p.value)}catch(x){msg.textContent=emsg(x)}});
+    const l=el('button','link','ما عندك حساب؟ أنشئ حساباً جديداً');l.type='button';l.onclick=()=>vAuth('reg');
+    const r=el('button','link','نسيت كلمة المرور؟');r.type='button';r.style.marginInlineStart='14px';r.onclick=async()=>{if(!e.value){msg.textContent='اكتب بريدك أولاً ثم اضغط «نسيت كلمة المرور».';return}try{await api.reset(e.value.trim());msg.className='msg ok';msg.textContent='أُرسل رابط تغيير كلمة المرور إلى بريدك.'}catch(x){msg.textContent=emsg(x)}};
+    c.append(f,l,r)}
+  A.append(c)}
+function vPending(){A.innerHTML='';const c=el('div','card auth');
+  if(me.status==='noprofile'){c.append(el('h2',null,'أكمل بياناتك'),el('p',null,'حسابك موجود لكن بياناته ناقصة.'));const f=el('form'),n=field(f,'p-n','الاسم الكامل','input',{required:true,maxLength:80}),u=uSelect(field(f,'p-u','اللجنة','select',{required:true}),'— اختر لجنتك —'),r=field(f,'p-r','الصفة','select');r.append(new Option('عضو لجنة','member'),new Option('رئيس لجنة','chair'));const b=el('button','btn p','حفظ');b.type='submit';f.append(b);f.onsubmit=busy(b,async()=>{await api.profile({name:n.value.trim(),u:+u.value,role:r.value});location.reload()});c.append(f)}
+  else if(me.status==='rejected')c.append(el('h2',null,'لم يُعتمد الحساب'),el('p',null,'راجع رئيس لجنتك أو إدارة البوابة.'));
+  else{c.append(el('h2',null,'حسابك قيد المراجعة'),el('p',null,'مرحباً '+me.name+'. سيتمكن حسابك من الدخول بعد اعتماده من رئيس '+uName(me.u)+' أو إدارة البوابة.'));const b=el('button','btn p','تحديث الحالة');b.type='button';b.onclick=()=>location.reload();c.append(b)}
+  A.append(c)}
+
+/* ---------- الهيكل ---------- */
+function shell(){A.innerHTML='';$('#me').hidden=false;$('#back').hidden=true;$('#me-t').textContent=me.name+' · '+ROLE[me.role]+(me.role==='chair'||me.role==='member'?' · '+uName(me.u):'');
+  const pend=S.users.filter(x=>x.status==='pending'&&(isLead()||(isChair()&&x.u===me.u&&x.role==='member'))).length,newI=S.ideas.filter(x=>x.st==='new'&&(isLead()||x.u===me.u)).length;
+  const N=el('nav','tabs');[['home','لوحتي'],['tasks','المهام'],['meet','الاجتماعات والمحاضر'],['crit','المتطلبات'],['ideas','الاقتراحات',newI],...(canManage()?[['users','الأعضاء',pend]]:[])].forEach(([k,l,n])=>{const b=el('button',null,l);b.type='button';if(n){b.append(el('b',null,n))}if(tab===k)b.setAttribute('aria-current','page');b.onclick=()=>{tab=k;F={u:'',st:'',q:''};shell()};N.append(b)});
+  const V=el('section');A.append(N,V);({home:vHome,tasks:vTasks,meet:vMeet,crit:vCrit,ideas:vIdeas,users:vUsers})[tab](V)}
+const tiles=(V,list)=>{const T=el('div','tiles');list.forEach(([l,n,late])=>{const d=el('div','tile'+(late&&n?' late':''));d.append(el('b',null,n),el('span',null,l));T.append(d)});V.append(T)};
+const mineU=x=>isLead()||x.u===me.u||x.u==null;
+const late=x=>x.st!=='done'&&x.due&&x.due<today();
+async function act(fn){try{await fn();await loadAll();shell()}catch(e){alertMsg(emsg(e))}}
+function alertMsg(t){let m=$('#toast');if(!m){m=el('div');m.id='toast';m.style.cssText='position:fixed;bottom:18px;inset-inline:16px;max-width:460px;margin:auto;background:#17275f;color:#fff;border-radius:12px;padding:10px 14px;z-index:9;text-align:center';document.body.append(m)}m.textContent=t;m.hidden=false;clearTimeout(alertMsg.t);alertMsg.t=setTimeout(()=>m.hidden=true,4200)}
+function confirmBtn(b,label,fn){b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3500);return}fn()}}
+
+/* ---------- لوحتي ---------- */
+function vHome(V){const t=today(),ts=S.tasks.filter(mineU),my=S.tasks.filter(x=>x.owner===me.id&&x.st!=='done'),ms=S.meetings.filter(mineU);
+  V.append(el('h3','sec','مرحباً '+me.name));
+  tiles(V,[['مهامي المفتوحة',my.length],['مهام متأخرة',ts.filter(late).length,1],['اجتماعات قادمة',ms.filter(x=>x.date>=t).length],['اجتماعات بلا محضر',ms.filter(x=>x.date<t&&!x.minutes).length,1],...(canManage()?[['اقتراحات جديدة',S.ideas.filter(x=>x.st==='new'&&(isLead()||x.u===me.u)).length]]:[])]);
+  const all=CR.r.filter(r=>isLead()||r[3].includes(me.u)),done=all.filter(r=>(S.crit[r[0]]||{}).st==='done').length,prog=all.filter(r=>(S.crit[r[0]]||{}).st==='prog').length;
+  V.append(el('h3','sec',(isLead()?'إنجاز المتطلبات':'إنجاز متطلبات '+uName(me.u))+': '+(all.length?Math.round(done/all.length*100):0)+'٪ — منجز '+done+' من '+all.length));
+  const pb=el('div','pb'),a=el('i','d'),b=el('i','p');a.style.width=(all.length?done/all.length*100:0)+'%';b.style.width=(all.length?prog/all.length*100:0)+'%';pb.append(a,b);V.append(pb);
+  V.append(el('h3','sec','مهامي'));if(!my.length)V.append(el('div','empty','لا مهام مفتوحة موكلة إليك.'));my.sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')).forEach(x=>V.append(taskRow(x)));
+  const up=ms.filter(x=>x.date>=t).sort((x,y)=>x.date.localeCompare(y.date)).slice(0,4);V.append(el('h3','sec','الاجتماعات القادمة'));if(!up.length)V.append(el('div','empty','لا اجتماعات قادمة.'));up.forEach(x=>V.append(meetRow(x)))}
+
+/* ---------- المهام ---------- */
+function taskRow(x){const r=el('div','row'+(late(x)?' late':'')),m=el('div'),s=el('div','side');m.append(el('h4',null,x.title));
+  m.append(el('div','meta',[uName(x.u),x.ownerName&&'المسؤول: '+x.ownerName,x.due&&'الاستحقاق: '+adate(x.due),x.req&&'المتطلب '+x.req].filter(Boolean).join(' · ')));if(late(x))m.append(el('span','pill r','متأخرة'));
+  if(x.note){m.append(el('div','body',x.note))}
+  if(canU(x.u)||x.owner===me.id){const se=el('select');se.setAttribute('aria-label','حالة المهمة');Object.entries(TST).forEach(([k,l])=>se.append(new Option(l,k)));se.value=x.st||'todo';se.onchange=()=>act(()=>api.set('tasks',x.id,{st:se.value,at:today()}));s.append(se)}else s.append(el('span','pill b',TST[x.st||'todo']));
+  if(canU(x.u)){const e=el('button','btn s','تعديل');e.type='button';e.onclick=()=>taskForm(x);const d=el('button','btn s d','حذف');d.type='button';confirmBtn(d,'حذف',()=>act(()=>api.del('tasks',x.id)));s.append(e,d)}
+  r.append(m,s);return r}
+function taskForm(x){const V=$('#form');V.innerHTML='';V.hidden=false;const f=el('form','card g2'),v=x||{};f.style.marginBottom='12px';
+  const t=field(f,'t-t','المهمة','input',{required:true,maxLength:140},true,v.title),u=field(f,'t-u','اللجنة','select');if(isLead()){u.append(new Option('عام',''));uSelect(u,null,v.u!=null?v.u:'')}else{u.append(new Option(uName(me.u),me.u))}
+  const o=field(f,'t-o','المسؤول','select'),fill=()=>{o.innerHTML='';o.append(new Option('— بلا مسؤول محدد —',''));S.users.filter(p=>p.status==='active'&&(u.value===''||p.u===+u.value||p.role==='admin'||p.role==='president')).forEach(p=>o.append(new Option(p.name+' ('+ROLE[p.role]+')',p.id)));if(v.owner)o.value=v.owner};fill();u.onchange=fill;
+  const d=field(f,'t-d','تاريخ الاستحقاق','input',{type:'date'},false,v.due),q=field(f,'t-q','رقم المتطلب المرتبط (اختياري)','input',{type:'number',min:1,max:220},false,v.req),n=field(f,'t-n','ملاحظات','textarea',{maxLength:2000},true,v.note);
+  const a=el('div','bar wide'),sv=el('button','btn p','حفظ'),cn=el('button','btn','إلغاء');sv.type='submit';cn.type='button';cn.onclick=()=>{V.hidden=true};a.append(sv,cn);f.append(a);
+  f.onsubmit=busy(sv,()=>act(async()=>{const ow=S.users.find(p=>p.id===o.value),data={title:t.value.trim(),u:u.value===''?null:+u.value,owner:ow?ow.id:null,ownerName:ow?ow.name:'',due:d.value,req:q.value?Math.min(220,Math.max(1,+q.value)):null,note:n.value.trim(),st:v.st||'todo',by:me.id,at:today()};x?await api.set('tasks',x.id,data):await api.add('tasks',data)}));V.append(f);t.focus();V.scrollIntoView({block:'center'})}
+function filters(V,withSt,stMap,onAdd,addLabel){const b=el('div','bar');if(isLead()){const u=el('select');u.setAttribute('aria-label','اللجنة');u.append(new Option('كل اللجان',''));uSelect(u,null,F.u);u.onchange=()=>{F.u=u.value;shell()};b.append(u)}
+  if(withSt){const s=el('select');s.setAttribute('aria-label','الحالة');s.append(new Option('كل الحالات',''));Object.entries(stMap).forEach(([k,l])=>s.append(new Option(l,k)));s.value=F.st;s.onchange=()=>{F.st=s.value;shell()};b.append(s)}
+  b.append(el('span','sp'));if(onAdd){const a=el('button','btn p',addLabel);a.type='button';a.onclick=onAdd;b.append(a)}V.append(b);const fm=el('div');fm.id='form';fm.hidden=true;V.append(fm)}
+function vTasks(V){const ts=S.tasks.filter(mineU);tiles(V,[['مفتوحة',ts.filter(x=>x.st!=='done').length],['متأخرة',ts.filter(late).length,1],['منجزة',ts.filter(x=>x.st==='done').length]]);
+  filters(V,true,TST,canManage()?()=>taskForm():null,'＋ مهمة جديدة');
+  const l=ts.filter(x=>(F.u===''||x.u===+F.u)&&(!F.st||(x.st||'todo')===F.st)).sort((a,b)=>((a.st==='done')-(b.st==='done'))||(a.due||'9').localeCompare(b.due||'9'));
+  if(!l.length)V.append(el('div','empty',canManage()?'لا مهام. اضغط «مهمة جديدة» لتوكيل أول مهمة.':'لا مهام في لجنتك بعد.'));l.forEach(x=>V.append(taskRow(x)))}
+
+/* ---------- الاجتماعات والمحاضر ---------- */
+function meetRow(x){const t=today(),r=el('div','row'),m=el('div'),s=el('div','side');m.append(el('h4',null,x.title),el('div','meta',[uName(x.u),adate(x.date),x.time,x.place].filter(Boolean).join(' · ')));
+  m.append(el('span','pill '+(x.minutes?'gr':x.date<t?'r':'y'),x.minutes?'محضر موثق':x.date<t?'بلا محضر':'قادم'));
+  if(x.att||x.agenda||x.minutes){const b=el('div','body');[['الحضور',x.att],['جدول الأعمال',x.agenda],['المحضر والقرارات',x.minutes]].forEach(([l,v])=>{if(v){b.append(el('b',null,l),v)}});m.append(b)}
+  if(canU(x.u)){const e=el('button','btn s',x.minutes?'تعديل':'تعديل / كتابة المحضر');e.type='button';e.onclick=()=>meetForm(x);const d=el('button','btn s d','حذف');d.type='button';confirmBtn(d,'حذف',()=>act(()=>api.del('meetings',x.id)));s.append(e,d)}
+  r.append(m,s);return r}
+function meetForm(x){const V=$('#form');V.innerHTML='';V.hidden=false;const f=el('form','card g2'),v=x||{};f.style.marginBottom='12px';
+  const t=field(f,'m-t','موضوع الاجتماع','input',{required:true,maxLength:140},true,v.title),u=field(f,'m-u','اللجنة','select');if(isLead()){u.append(new Option('عام',''));uSelect(u,null,v.u!=null?v.u:'')}else u.append(new Option(uName(me.u),me.u));
+  const d=field(f,'m-d','التاريخ','input',{type:'date',required:true},false,v.date),ti=field(f,'m-ti','الوقت','input',{type:'time'},false,v.time),p=field(f,'m-p','المكان','input',{maxLength:100},false,v.place),at=field(f,'m-a','الحضور','input',{maxLength:400},true,v.att),ag=field(f,'m-g','جدول الأعمال','textarea',{maxLength:3000},true,v.agenda),mi=field(f,'m-m','المحضر والقرارات والإجراءات المتخذة','textarea',{maxLength:8000},true,v.minutes);
+  const a=el('div','bar wide'),sv=el('button','btn p','حفظ'),cn=el('button','btn','إلغاء');sv.type='submit';cn.type='button';cn.onclick=()=>{V.hidden=true};a.append(sv,cn);f.append(a);
+  f.onsubmit=busy(sv,()=>act(async()=>{const data={title:t.value.trim(),u:u.value===''?null:+u.value,date:d.value,time:ti.value,place:p.value.trim(),att:at.value.trim(),agenda:ag.value.trim(),minutes:mi.value.trim(),by:me.id,at:today()};x?await api.set('meetings',x.id,data):await api.add('meetings',data)}));V.append(f);t.focus();V.scrollIntoView({block:'center'})}
+function vMeet(V){const t=today(),ms=S.meetings.filter(mineU);tiles(V,[['قادمة',ms.filter(x=>x.date>=t).length],['محاضر موثقة',ms.filter(x=>x.minutes).length],['بلا محضر',ms.filter(x=>x.date<t&&!x.minutes).length,1]]);
+  filters(V,false,null,canManage()?()=>meetForm():null,'＋ اجتماع جديد');
+  const l=ms.filter(x=>F.u===''||x.u===+F.u).sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(!l.length)V.append(el('div','empty','لا اجتماعات مسجلة بعد.'));l.forEach(x=>V.append(meetRow(x)))}
+
+/* ---------- المتطلبات ---------- */
+function vCrit(V){const can=isLead()||isChair(),fu=isLead()?F.u:String(me.u),rows=CR.r.filter(r=>(fu===''||r[3].includes(+fu))&&(!F.st||((S.crit[r[0]]||{}).st||'none')===F.st)&&(!F.q||r[1].includes(F.q)||String(r[0])===F.q));
+  const all=CR.r.filter(r=>fu===''||r[3].includes(+fu)),dn=all.filter(r=>(S.crit[r[0]]||{}).st==='done').length;
+  V.append(el('p','hint',(fu===''?'كل المتطلبات':'متطلبات '+uName(+fu))+': '+all.length+' · منجز '+dn+(can?'':' · التعديل لرؤساء اللجان والإدارة')));
+  const b=el('div','bar');if(isLead()){const u=el('select');u.setAttribute('aria-label','اللجنة');u.append(new Option('كل اللجان',''));uSelect(u,null,F.u);u.onchange=()=>{F.u=u.value;shell()};b.append(u)}
+  const s=el('select');s.setAttribute('aria-label','الحالة');s.append(new Option('كل الحالات',''));Object.entries(CST).forEach(([k,l])=>s.append(new Option(l,k)));s.value=F.st;s.onchange=()=>{F.st=s.value;shell()};
+  const q=el('input');q.type='search';q.placeholder='ابحث في المتطلبات…';q.value=F.q;q.setAttribute('aria-label','بحث');q.onchange=()=>{F.q=q.value.trim();shell()};b.append(s,q);V.append(b);
+  if(!rows.length){V.append(el('div','empty','لا متطلبات مطابقة.'));return}
+  const open=rows.length<=40||F.q||F.st;[...new Set(rows.map(r=>r[2]))].forEach(c=>{const rs=rows.filter(r=>r[2]===c),d=el('details','cr'),sm=el('summary');sm.append(el('span',null,'المعيار '+c+': '+CR.c[c-1]),el('small',null,rs.filter(r=>(S.crit[r[0]]||{}).st==='done').length+'/'+rs.length+' منجز'));d.append(sm);d.open=!!open;
+    rs.forEach(r=>{const o=S.crit[r[0]]||{},w=el('div','rq'),ctl=el('div','ctl');w.append(el('span','no',r[0]),el('span',null,r[1]));
+      if(can&&(isLead()||r[3].includes(me.u))){const se=el('select');se.setAttribute('aria-label','حالة المتطلب '+r[0]);Object.entries(CST).forEach(([k,l])=>se.append(new Option(l,k)));se.value=o.st||'none';
+        const iv=el('input');iv.placeholder='قيمة المؤشر أو ملاحظة';iv.maxLength=300;iv.value=o.val||'';iv.setAttribute('aria-label','قيمة المؤشر للمتطلب '+r[0]);
+        const sv=()=>act(()=>api.set('crit','r'+r[0],{st:se.value,val:iv.value.trim(),by:me.id,at:today()}));se.onchange=sv;iv.onchange=sv;ctl.append(se,iv)}
+      else{ctl.append(el('span','pill '+(o.st==='done'?'gr':o.st==='prog'?'y':''),CST[o.st||'none']));if(o.val)ctl.append(el('span','meta',o.val))}
+      r[3].forEach(u=>ctl.append(el('span','pill',U[u])));w.append(ctl);d.append(w)});V.append(d)})}
+
+/* ---------- الاقتراحات ---------- */
+function vIdeas(V){const mine=S.ideas.filter(x=>isLead()||x.u===me.u||x.by===me.id),cat=x=>ICAT[x.cat]?x.cat:'o',PO={u:0,m:1,n:2};
+  tiles(V,[['جديدة',mine.filter(x=>x.st==='new').length],['قيد الدراسة',mine.filter(x=>x.st==='doing').length],['نُفّذت',mine.filter(x=>x.st==='done').length]]);
+  filters(V,true,IST,()=>ideaForm(),'＋ اقتراح جديد');
+  const l=mine.filter(x=>(F.u===''||x.u===+F.u)&&(!F.st||x.st===F.st)).sort((a,b)=>((a.st==='done'||a.st==='no')-(b.st==='done'||b.st==='no'))||(PO[a.pr||'n']-PO[b.pr||'n'])||(b.at||'').localeCompare(a.at||''));
+  if(!l.length)V.append(el('div','empty','لا اقتراحات هنا بعد. اقتراحات الأهالي من الموقع العام تصل إلى اللجنة المختصة.'));
+  l.forEach(x=>{const r=el('div','row'+(x.pr==='u'?' late':'')),m=el('div'),s=el('div','side');m.append(el('h4',null,ICAT[cat(x)][0]+(x.type?' — '+x.type:'')),el('div','meta',[x.u!=null?'تُحال إلى: '+uName(x.u):'',x.name&&'من: '+x.name,x.block&&'قطعة '+x.block,adate(x.at)].filter(Boolean).join(' · ')));
+    if(x.pr&&x.pr!=='n')m.append(el('span','pill '+(x.pr==='u'?'r':'y'),IPR[x.pr]));m.append(el('div','body',x.text));
+    if(canU(x.u)||isLead()){const se=el('select');se.setAttribute('aria-label','حالة الاقتراح');Object.entries(IST).forEach(([k,v])=>se.append(new Option(v,k)));se.value=x.st||'new';se.onchange=()=>act(()=>api.set('ideas',x.id,{st:se.value}));
+      const sp=el('select');sp.setAttribute('aria-label','الأولوية');Object.entries(IPR).forEach(([k,v])=>sp.append(new Option('الأولوية: '+v,k)));sp.value=x.pr||'n';sp.onchange=()=>act(()=>api.set('ideas',x.id,{pr:sp.value}));
+      const tk=el('button','btn s','حوّله إلى مهمة');tk.type='button';tk.onclick=()=>act(async()=>{await api.add('tasks',{title:x.text.replace(/\s+/g,' ').slice(0,120),u:x.u!=null?x.u:null,owner:null,ownerName:'',due:'',req:null,note:'من اقتراح'+(x.name?' '+x.name:'')+': '+x.text,st:'todo',by:me.id,at:today()});await api.set('ideas',x.id,{st:'doing'});tab='tasks'});s.append(se,sp,tk);
+      if(isLead()){const d=el('button','btn s d','حذف');d.type='button';confirmBtn(d,'حذف',()=>act(()=>api.del('ideas',x.id)));s.append(d)}}
+    else s.append(el('span','pill b',IST[x.st||'new']));r.append(m,s);V.append(r)})}
+function ideaForm(){const V=$('#form');V.innerHTML='';V.hidden=false;const f=el('form','card g2');f.style.marginBottom='12px';
+  const c=field(f,'i-c','التصنيف','select');Object.entries(ICAT).forEach(([k,[n]])=>c.append(new Option(n,k)));const b=field(f,'i-b','القطعة (اختياري)','select');b.append(new Option('—',''));for(let n=1;n<=9;n++)b.append(new Option('قطعة '+n,n));
+  const t=field(f,'i-t','نص الاقتراح','textarea',{required:true,maxLength:1200},true),a=el('div','bar wide'),sv=el('button','btn p','إرسال'),cn=el('button','btn','إلغاء');sv.type='submit';cn.type='button';cn.onclick=()=>{V.hidden=true};a.append(sv,cn);f.append(a);
+  f.onsubmit=busy(sv,()=>act(()=>api.add('ideas',{type:'اقتراح عضو',cat:c.value,text:t.value.trim(),block:b.value?+b.value:null,name:me.name,u:ICAT[c.value][1],st:'new',pr:'n',at:today(),by:me.id})));V.append(f);t.focus()}
+
+/* ---------- الأعضاء ---------- */
+function vUsers(V){const scope=S.users.filter(x=>isLead()||(x.u===me.u)),pend=scope.filter(x=>x.status==='pending'),act2=scope.filter(x=>x.status==='active');
+  const canAppr=x=>me.role==='admin'||(me.role==='president'&&x.role!=='admin')||(isChair()&&x.u===me.u&&x.role==='member');
+  V.append(el('h3','sec','طلبات الانضمام ('+pend.length+')'));if(!pend.length)V.append(el('div','empty','لا طلبات معلّقة.'));
+  pend.forEach(x=>{const r=el('div','row'),m=el('div'),s=el('div','side');m.append(el('h4',null,x.name),el('div','meta',[x.email,uName(x.u),'يطلب صفة: '+ROLE[x.role],adate(x.at)].filter(Boolean).join(' · ')));
+    if(canAppr(x)){const a=el('button','btn s g','اعتماد');a.type='button';a.onclick=()=>act(()=>api.set('users',x.id,{status:'active'}));const d=el('button','btn s d','رفض');d.type='button';confirmBtn(d,'رفض',()=>act(()=>api.set('users',x.id,{status:'rejected'})));s.append(a,d)}else s.append(el('span','pill y','بانتظار الإدارة'));r.append(m,s);V.append(r)});
+  V.append(el('h3','sec','الأعضاء المفعّلون ('+act2.length+')'));
+  act2.sort((a,b)=>(a.u??99)-(b.u??99)||a.name.localeCompare(b.name,'ar')).forEach(x=>{const r=el('div','row'),m=el('div'),s=el('div','side'),open=S.tasks.filter(t=>t.owner===x.id&&t.st!=='done').length,dn=S.tasks.filter(t=>t.owner===x.id&&t.st==='done').length;
+    m.append(el('h4',null,x.name),el('div','meta',[x.email,uName(x.u),'مهام مفتوحة: '+open,'منجزة: '+dn].join(' · ')));m.append(el('span','pill b',ROLE[x.role]));
+    if(isLead()&&x.id!==me.id&&(me.role==='admin'||x.role!=='admin')){const se=el('select');se.setAttribute('aria-label','دور '+x.name);Object.entries(ROLE).forEach(([k,l])=>{if(k!=='admin'||me.role==='admin')se.append(new Option(l,k))});se.value=x.role;se.onchange=()=>act(()=>api.set('users',x.id,{role:se.value}));
+      const us=el('select');us.setAttribute('aria-label','لجنة '+x.name);uSelect(us,null,x.u);us.onchange=()=>act(()=>api.set('users',x.id,{u:+us.value}));const d=el('button','btn s d','إيقاف الحساب');d.type='button';confirmBtn(d,'إيقاف الحساب',()=>act(()=>api.set('users',x.id,{status:'rejected'})));s.append(se,us,d)}
+    r.append(m,s);V.append(r)})}
+
+/* ---------- التشغيل ---------- */
+(async()=>{if(!window.FB_CONFIG&&!DEMO){vSetup();return}
+  try{api=await makeApi()}catch(e){A.append(el('div','empty','تعذر تحميل البوابة. تأكد من الاتصال وحدّث الصفحة.'));return}
+  $('#out').onclick=()=>api.logout();
+  api.onAuth(async u=>{me=u;if(!u){vAuth('in');return}if(u.status!=='active'){$('#me').hidden=false;$('#me-t').textContent=u.name||u.email||'';vPending();return}
+    A.innerHTML='';A.append(el('div','empty','جارٍ التحميل…'));try{await loadAll();shell()}catch(e){A.innerHTML='';A.append(el('div','empty',emsg(e)))}})})();
+</script>
+</body>
+</html>
