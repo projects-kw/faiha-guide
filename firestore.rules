@@ -42,10 +42,21 @@ service cloud.firestore {
       allow create: if request.resource.data.st == 'new'
         && request.resource.data.text is string && request.resource.data.text.size() > 2
         && request.resource.data.text.size() < 1500
-        && request.resource.data.keys().hasOnly(['type', 'cat', 'text', 'block', 'name', 'u', 'st', 'pr', 'at', 'by']);
+        && request.resource.data.keys().hasOnly(['type', 'cat', 'text', 'block', 'name', 'u', 'st', 'pr', 'at', 'by', 'from']);
       allow read: if active();
       allow update: if lead() || chairOf(resource.data.u);
       allow delete: if lead();
+    }
+    match /acts/{id} {
+      allow read: if active();
+      allow write: if lead() || chair();
+    }
+    match /letters/{id} {
+      allow read, write: if lead() || chair();
+    }
+    match /media/{id} {
+      allow read: if active();
+      allow write: if lead() || chair();
     }
   }
 }
