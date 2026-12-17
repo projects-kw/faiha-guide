@@ -38,6 +38,7 @@ h3.sec{font-size:1rem;color:var(--navy);margin:18px 0 8px}.hint{color:var(--mute
 details.cr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}details.cr>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;gap:10px;align-items:baseline;font-weight:600}details.cr>summary::-webkit-details-marker{display:none}details.cr>summary small{margin-inline-start:auto;flex:none;color:var(--muted);font-weight:400}
 .rq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 14px;border-top:1px solid var(--line)}.rq .no{background:var(--tint);color:var(--brand);border-radius:8px;padding:0 8px;font-weight:700;font-size:.84rem;height:fit-content}.rq .ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rq .ctl select,.rq .ctl input{width:auto;padding:4px 8px;font-size:.84rem;background:#fff}.rq .ctl input{flex:1 1 160px}
 [hidden]{display:none!important}
+html.embed body{background:transparent}html.embed .top{display:none}html.embed .wrap{padding:0;max-width:none}html.embed nav.tabs{padding-top:2px}
 </style>
 </head>
 <body>
@@ -58,7 +59,8 @@ const TST={todo:'لم تبدأ',doing:'قيد التنفيذ',done:'منجزة'}
 const ICAT={h:['الصحة',0],e:['البيئة والنظافة',1],s:['الأنشطة والمجتمع',2],d:['التعليم والمدارس',3],k:['الأمن والسلامة',5],r:['الطرق والمرافق',7],w:['الموقع والتطبيق',9],o:['أخرى',null]};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const adate=d=>d?new Date(d+'T12:00').toLocaleDateString('ar-KW-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
-const DEMO=new URLSearchParams(location.search).has('demo');
+const DEMO=new URLSearchParams(location.search).has('demo'),EMBED=new URLSearchParams(location.search).has('embed');
+if(EMBED){document.documentElement.classList.add('embed');try{new ResizeObserver(()=>parent.postMessage({fh:document.documentElement.scrollHeight},location.origin)).observe(document.body)}catch(e){}}
 const ERR={'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/invalid-email':'البريد غير صحيح.','auth/email-already-in-use':'هذا البريد مسجّل من قبل. سجّل الدخول.','auth/weak-password':'كلمة المرور ضعيفة. اكتب 8 أحرف على الأقل.','auth/too-many-requests':'محاولات كثيرة. انتظر قليلاً ثم حاول.','auth/network-request-failed':'تعذر الاتصال بالإنترنت.','permission-denied':'ليست لديك صلاحية لهذا الإجراء.'};
 const emsg=e=>ERR[e&&e.code]||ERR[String(e&&e.code).replace('firestore/','')]||(e&&e.message)||'حدث خطأ. حاول مرة أخرى.';
 
@@ -231,7 +233,8 @@ function vUsers(V){const scope=S.users.filter(x=>isLead()||(x.u===me.u)),pend=sc
 (async()=>{if(!window.FB_CONFIG&&!DEMO){vSetup();return}
   try{api=await makeApi()}catch(e){A.append(el('div','empty','تعذر تحميل البوابة. تأكد من الاتصال وحدّث الصفحة.'));return}
   $('#out').onclick=()=>api.logout();
-  api.onAuth(async u=>{me=u;if(!u){vAuth('in');return}if(u.status!=='active'){$('#me').hidden=false;$('#me-t').textContent=u.name||u.email||'';vPending();return}
+  api.onAuth(async u=>{me=u;if(!u){if(EMBED){try{parent.location.replace('portal.html')}catch(e){}return}vAuth('in');return}if(u.status!=='active'){$('#me').hidden=false;$('#me-t').textContent=u.name||u.email||'';vPending();return}
+    if(!EMBED&&!api.demo){location.replace('members.html#panel');return}
     A.innerHTML='';A.append(el('div','empty','جارٍ التحميل…'));try{await loadAll();shell()}catch(e){A.innerHTML='';A.append(el('div','empty',emsg(e)))}})})();
 </script>
 </body>

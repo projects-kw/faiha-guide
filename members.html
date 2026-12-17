@@ -258,12 +258,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 #mbar{background:#17275f;color:#fff;font:.86rem system-ui,Tahoma,sans-serif;padding:6px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#mbar[hidden]{display:none}#mbar a,#mbar button{color:#fff;border:1px solid rgba(255,255,255,.45);background:none;border-radius:8px;padding:2px 10px;font:inherit;cursor:pointer;text-decoration:none}#mbar span{margin-inline-end:auto}
 #imp{position:fixed;inset-inline:12px;bottom:12px;z-index:900;background:#fff4d6;border:1px solid #e0b84a;border-radius:12px;padding:10px 14px;font:.9rem system-ui,Tahoma,sans-serif;color:#3d2c00;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
 body.ro [data-tab="letters"],body.ro #v-letters,body.ro #act-tools,body.ro .cradd,body.ro .crmore,body.ro .crlk .x,body.ro #cr-sub [data-v="work"],body.ro .act .btn,body.ro #hp-ewrap,body.ro #hp-tour-e{display:none!important}
+@media (min-width:1181px){nav.tabs .tl{flex-wrap:nowrap!important}nav.tabs .tl>a{white-space:nowrap}}@media (min-width:1181px) and (max-width:1500px){nav.tabs .tl{gap:1px!important}nav.tabs .tl>a{padding-inline:9px!important;font-size:.88rem!important;gap:5px!important}nav.tabs .nsearch{max-width:180px!important}}
 body.ro .crsel{pointer-events:none;-webkit-appearance:none;appearance:none;background-image:none;padding-inline:10px}
 </style>
 </head>
 <body>
 <div id="gate">جارٍ التحقق من الحساب…</div>
-<div id="mbar" hidden><span id="mb-name"></span><a href="portal.html">بوابة اللجان: المهام والأعضاء</a><button type="button" id="mb-out">خروج</button></div>
+<div id="mbar" hidden><span id="mb-name"></span><button type="button" id="mb-out">خروج</button></div>
 
 <style>
 /* رأس أبيض هادئ بالشعار، يليه شريط تنقل أزرق ثابت */
@@ -470,6 +471,7 @@ body{min-height:100vh;display:flex;flex-direction:column}main.wrap{flex:1;width:
     <a href="#complaints" data-tab="complaints"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5M12 17.5v.5"/></svg>الشكاوى والأرقام</a>
     <a href="#criteria" data-tab="criteria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17h8"/></svg>المعايير</a>
     <a href="#letters" data-tab="letters" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>الكتب الرسمية<span class="tbadge" id="l-badge" hidden></span></a>
+    <a href="#panel" data-tab="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>لوحة اللجان</a>
    </div>
    <div class="nsearch" id="nsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="gq" type="search" placeholder="ابحث: مسجد، إنارة، بلدية…" autocomplete="off" aria-label="ابحث في كل الموقع" aria-controls="gres"></div>
    <button type="button" class="nsbtn" id="gqbtn" aria-label="ابحث في الموقع" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><span>بحث</span></button>
@@ -897,6 +899,10 @@ body{min-height:100vh;display:flex;flex-direction:column}main.wrap{flex:1;width:
     <div class="items" id="wk-list"></div>
   </div>
 </section>
+<section class="view" id="v-panel" hidden>
+  <div class="listhead"><h2>لوحة اللجان</h2></div>
+  <iframe id="panel-f" title="لوحة اللجان" style="width:100%;border:0;min-height:70vh;display:block" loading="lazy"></iframe>
+</section>
 <section class="view" id="v-help" hidden>
   <div class="listhead"><h2>كيف أستخدم الموقع؟</h2></div>
   <p class="crinfo">جولة سريعة تعرّفك بالموقع، وتحتها أجوبة قصيرة عن أكثر ما يُسأل عنه. زر «ورّني» ينقلك إلى المكان مباشرة.</p>
@@ -934,7 +940,7 @@ body{min-height:100vh;display:flex;flex-direction:column}main.wrap{flex:1;width:
 
 <script src="fb-config.js?v=2"></script>
 <script>window.PRIV_FILES=["help/activity.jpg", "help/activity.mp4", "help/evidence.jpg", "help/evidence.mp4", "help/export.jpg", "help/export.mp4", "help/ideas.jpg", "help/ideas.mp4", "help/status.jpg", "help/status.mp4", "help/work.jpg", "help/work.mp4", "ph/a03_1.webp", "ph/a04_1.webp", "ph/a05_1.webp", "ph/a06_1.webp", "ph/a07_1.webp", "ph/a08_1.webp", "ph/a08_2.webp", "ph/a08_3.webp", "ph/a08_4.webp", "ph/a08_5.webp", "ph/a08_6.webp", "ph/a08_7.webp", "ph/a08_8.webp", "ph/a08_9.webp", "ph/a10_1.webp", "ph/a10_2.webp", "ph/a10_3.webp", "ph/a10_4.webp", "ph/a10_5.webp", "ph/a12_1.webp", "ph/a12_2.webp", "ph/a14_1.webp", "ph/a15_1.webp", "ph/a15_2.webp", "ph/a17_1.webp", "ph/a19_1.webp", "ph/a19_2.webp", "ph/a20_1.webp", "ph/a22_1.webp", "ph/a22_2.webp", "ph/a22_3.webp", "ph/a23_1.webp", "ph/a23_2.webp", "ph/a23_3.webp", "ph/a37_1.webp", "ph/a37_2.webp", "ph/a40_1.webp", "ph/a43_1.webp", "vid/v1.jpg", "vid/v1.mp4", "vid/v2.jpg", "vid/v2.mp4", "vid/v3.jpg", "vid/v3.mp4", "vid/v4.jpg", "vid/v4.mp4", "vid/v5.jpg", "vid/v5.mp4", "vid/v6.jpg", "vid/v6.mp4", "vid/v7.jpg", "vid/v7.mp4", "vid/v8.jpg", "vid/v8.mp4", "vid/v9.jpg", "vid/v9.mp4"];</script>
-<script type="module" src="members.js?v=1"></script>
+<script type="module" src="members.js?v=2"></script>
 <script type="text/plain" id="main-src">
 let LANG='ar';
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -1720,8 +1726,8 @@ L('xlsx').onclick=async()=>{if(!ldl)return;const S=L('xstatus');S.hidden=false;
 lreset();linit();
 
 /* ---------- التنقل ---------- */
-const TABS=['map','activities','letters','complaints','numbers','places','criteria','help','about'];
-const GROUP={map:['map','places'],activities:['activities'],letters:['letters'],complaints:['complaints','numbers'],criteria:['criteria'],help:['help'],about:['about']},ALIAS={places:'map',numbers:'complaints'};
+const TABS=['map','activities','letters','complaints','numbers','places','criteria','help','about','panel'];
+const GROUP={map:['map','places'],activities:['activities'],letters:['letters'],complaints:['complaints','numbers'],criteria:['criteria'],help:['help'],about:['about'],panel:['panel']},ALIAS={places:'map',numbers:'complaints'};
 function route(){
   const h=location.hash.slice(1), hc=/^c-(\d{1,2})$/.exec(h), t=hc?'criteria':ALIAS[h]||(GROUP[h]?h:'map'), show=GROUP[t], changed=route.cur!==t;
   TABS.forEach(x=>{const v=$('#v-'+x);v.hidden=!show.includes(x);if(!v.hidden&&changed&&route.cur){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}});

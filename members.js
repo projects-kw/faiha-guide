@@ -86,8 +86,10 @@ if(auth)A.onAuthStateChanged(auth,async u=>{
   if(!edit)document.body.classList.add('ro');
   window.claude={use:async n=>n==='db'?fdb:n==='assets'?(edit?assets:null):n==='downloads'?dl:n==='user'?{id:async()=>u.uid,canEdit:async()=>true}:null};
   const R={admin:'مدير الموقع',president:'الرئيس العام',chair:'رئيس لجنة',member:'عضو لجنة'};
-  document.getElementById('mb-name').textContent=p.name+' · '+R[p.role];document.getElementById('mb-out').onclick=()=>A.signOut(auth);document.getElementById('mbar').hidden=false;
+  document.getElementById('mb-name').textContent=p.name+' · '+R[p.role];document.getElementById('mb-out').onclick=()=>A.signOut(auth).then(()=>location.replace('portal.html'));document.getElementById('mbar').hidden=false;
   if(G.dataset.ran)return;G.dataset.ran=1;runMain();
+  const PF=document.getElementById('panel-f'),pl=()=>{if(location.hash==='#panel'&&PF&&!PF.getAttribute('src'))PF.src='portal.html?embed=1'};addEventListener('hashchange',pl);pl();
+  addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.fh&&PF)PF.style.height=Math.max(500,e.data.fh+24)+'px'});
   if(p.role==='admin')importUI();
 });
 }
