@@ -2098,7 +2098,7 @@ function ideasRender(){const L=$('#wk-list');L.innerHTML='';const base=ideas.fil
 })();
 
 /* ---------- المساعدة والجولة التعريفية ---------- */
-const HELP_VID={map:'help/map.mp4',report:'help/report.mp4',numbers:'help/numbers.mp4',sos:'help/sos.mp4',calendar:'help/calendar.mp4',suggest:'help/suggest.mp4',share:'help/share.mp4',lang:'help/lang.mp4'};
+const HELP_VID={map:'help/map.mp4',report:'help/report.mp4',numbers:'help/numbers.mp4',sos:'help/sos.mp4',calendar:'help/calendar.mp4',suggest:'help/suggest.mp4',share:'help/share.mp4',lang:'help/lang.mp4',login:'help/p_login.mp4'};
 const tour=(function(){const T=$('#tour'),H=$('#tr-hole'),C=$('#tr-card');let steps=[],i=0,cur=null;
   const vis=e=>e&&e.getClientRects().length&&e.getBoundingClientRect().width>0,find=q=>{for(const x of [].concat(q)){const e=typeof x==='function'?x():document.querySelector(x);if(vis(e))return e}return null};
   function place(){if(!cur||T.hidden)return;const r=cur.getBoundingClientRect(),p=6,x=Math.max(4,r.left-p),y=Math.max(4,r.top-p),w=Math.min(innerWidth-8,r.width+p*2),h=Math.min(innerHeight-8,r.height+p*2);
@@ -2134,9 +2134,10 @@ const HELP_V=[
  ['numbers','كيف أجد رقم الصيانة المنزلية أو أي رقم؟','في «دليل الأرقام» اكتب ما تبحث عنه. الأرقام التي بجانبها «داخلي» تُطلب عبر بدالة الجمعية.',()=>tour.spot('#q2','دليل الأرقام','اكتب هنا: صيانة، صيدلية، مدرسة…',()=>{location.hash='numbers'})],
  ['sos','أين أرقام الطوارئ؟','الزر الأحمر في شريط التنقل يفتح كل أرقام الطوارئ، والضغط على الرقم يتصل مباشرة.',()=>tour.spot('#sosbtn','أرقام الطوارئ','اضغط هنا في أي وقت.')],
  ['calendar','كيف أعرف فعاليات هذا الشهر؟','في «الأنشطة» اضغط «الرزنامة». اضغط أي يوم لترى ما فيه، و«أضف إلى تقويمي» ينزّل الموعد لجوالك.',()=>tour.spot('#act-sub','الرزنامة','بدّل بين قائمة الأنشطة والرزنامة من هنا.',()=>{location.hash='activities'})],
- ['suggest','كيف أرسل اقتراحاً؟','اضغط الزر الأخضر «اقترح أو بلّغ» أسفل الصفحة، اختر التصنيف واكتب اقتراحك، ثم أرسله عبر واتساب.',()=>tour.spot('#fbbtn','اقترح أو بلّغ','يظهر هذا الزر في كل صفحات الموقع.')],
+ ['suggest','كيف أرسل اقتراحاً؟','اضغط الزر الأخضر «اقترح أو بلّغ» أسفل الصفحة، اختر التصنيف واكتب اقتراحك، ثم اضغط «أرسل إلى اللجان» ليصل إلى اللجنة المختصة، أو أرسله عبر واتساب.',()=>tour.spot('#fbbtn','اقترح أو بلّغ','يظهر هذا الزر في كل صفحات الموقع.')],
  ['share','كيف أشارك الموقع أو مكاناً برمز QR؟','«شارك الموقع» أعلى الصفحة يعطيك رمز QR ورابطاً. ولكل مرفق وقطعة زر «رمز QR» خاص في لوحته.',()=>tour.spot('#sharebtn','شارك الموقع','رمز QR ورابط للنسخ.')],
- ['lang','كيف أحوّل الموقع إلى الإنجليزية؟','اضغط زر «English» أعلى الصفحة، واضغط «العربية» للرجوع.',()=>tour.spot('#langbtn','اللغة','بدّل اللغة من هنا.')]];
+ ['lang','كيف أحوّل الموقع إلى الإنجليزية؟','اضغط زر «English» أعلى الصفحة، واضغط «العربية» للرجوع.',()=>tour.spot('#langbtn','اللغة','بدّل اللغة من هنا.')],
+ ['login','كيف يدخل أعضاء اللجان؟','رابط «دخول أعضاء اللجان» أسفل الصفحة يفتح البوابة. العضو الجديد ينشئ حساباً ويختار لجنته، ثم ينتظر اعتماد رئيس لجنته أو إدارة البوابة.',()=>tour.spot('#portal-link','دخول أعضاء اللجان','الرابط أسفل الصفحة.')]];
 const HELP_E=[
  ['status','كيف أغيّر حالة متطلب وأربطه بنشاط؟','في «المعايير» اختر لجنتك وافتح المعيار. بجانب كل متطلب قائمة الحالة، وتحتها «اربط نشاطاً موثقاً».',()=>tour.spot('#cr-list .crc','افتح المعيار','داخله قائمة الحالة وربط الأنشطة لكل متطلب.',()=>{location.hash='criteria';crView('list');const d=document.querySelector('#cr-list .crc');if(d)d.open=true})],
  ['evidence','كيف أضيف قيمة مؤشر أو مستنداً؟','تحت كل متطلب رابط «＋ قيمة المؤشر والمستندات»: اكتب القيمة والمصدر، واربط كتاباً رسمياً أو محضراً، أو أرفق ملفاً.',()=>tour.spot('#cr-list .crmore','قيمة المؤشر والمستندات','اضغط هنا لفتح الحقول.',()=>{location.hash='criteria';crView('list');const d=document.querySelector('#cr-list .crc');if(d)d.open=true})],

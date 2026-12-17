@@ -38,6 +38,8 @@ h3.sec{font-size:1rem;color:var(--navy);margin:18px 0 8px}.hint{color:var(--mute
 details.cr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}details.cr>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;gap:10px;align-items:baseline;font-weight:600}details.cr>summary::-webkit-details-marker{display:none}details.cr>summary small{margin-inline-start:auto;flex:none;color:var(--muted);font-weight:400}
 .rq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:10px 14px;border-top:1px solid var(--line)}.rq .no{background:var(--tint);color:var(--brand);border-radius:8px;padding:0 8px;font-weight:700;font-size:.84rem;height:fit-content}.rq .ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rq .ctl select,.rq .ctl input{width:auto;padding:4px 8px;font-size:.84rem;background:#fff}.rq .ctl input{flex:1 1 160px}
 [hidden]{display:none!important}
+#ptour{position:sticky;bottom:10px;margin:14px auto 0;max-width:520px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px -12px rgba(16,23,51,.7);z-index:5}#ptour small{color:var(--gold);font-weight:700}#ptour p{margin:4px 0 0;font-size:.92rem}#ptour .btn{border-color:rgba(255,255,255,.4)}#ptour .btn:not(.p){background:transparent;color:#fff}#ptour .btn.p{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+#tourbtn{margin-inline-start:auto;background:transparent!important;border-style:dashed!important;color:var(--brand)}
 html.embed body{background:transparent}html.embed .top{display:none}html.embed .wrap{padding:0;max-width:none}html.embed nav.tabs{padding-top:2px}
 </style>
 </head>
@@ -128,6 +130,7 @@ function vPending(){A.innerHTML='';const c=el('div','card auth');
 function shell(){A.innerHTML='';$('#me').hidden=false;$('#back').hidden=true;$('#me-t').textContent=me.name+' · '+ROLE[me.role]+(me.role==='chair'||me.role==='member'?' · '+uName(me.u):'');
   const pend=S.users.filter(x=>x.status==='pending'&&(isLead()||(isChair()&&x.u===me.u&&x.role==='member'))).length,newI=S.ideas.filter(x=>x.st==='new'&&(isLead()||x.u===me.u)).length;
   const N=el('nav','tabs');[['home','لوحتي'],['tasks','المهام'],['meet','الاجتماعات والمحاضر'],['crit','المتطلبات'],['ideas','الاقتراحات',newI],...(canManage()?[['users','الأعضاء',pend]]:[])].forEach(([k,l,n])=>{const b=el('button',null,l);b.type='button';if(n){b.append(el('b',null,n))}if(tab===k)b.setAttribute('aria-current','page');b.onclick=()=>{tab=k;F={u:'',st:'',q:''};shell()};N.append(b)});
+  const hb=el('button',null,'؟ جولة');hb.type='button';hb.id='tourbtn';hb.onclick=()=>ptour(0);N.append(hb);
   const V=el('section');A.append(N,V);({home:vHome,tasks:vTasks,meet:vMeet,crit:vCrit,ideas:vIdeas,users:vUsers})[tab](V)}
 const tiles=(V,list)=>{const T=el('div','tiles');list.forEach(([l,n,late])=>{const d=el('div','tile'+(late&&n?' late':''));d.append(el('b',null,n),el('span',null,l));T.append(d)});V.append(T)};
 const mineU=x=>isLead()||x.u===me.u||x.u==null;
@@ -229,13 +232,26 @@ function vUsers(V){const scope=S.users.filter(x=>isLead()||(x.u===me.u)),pend=sc
       const us=el('select');us.setAttribute('aria-label','لجنة '+x.name);uSelect(us,null,x.u);us.onchange=()=>act(()=>api.set('users',x.id,{u:+us.value}));const d=el('button','btn s d','إيقاف الحساب');d.type='button';confirmBtn(d,'إيقاف الحساب',()=>act(()=>api.set('users',x.id,{status:'rejected'})));s.append(se,us,d)}
     r.append(m,s);V.append(r)})}
 
+/* ---------- جولة اللوحة ---------- */
+function ptourSteps(){const m=canManage();return [
+  ['home','لوحتي','ملخصك: مهامك المفتوحة، المهام المتأخرة، الاجتماعات القادمة، ونسبة إنجاز متطلبات لجنتك.'],
+  ['tasks','المهام',m?'اضغط «＋ مهمة جديدة» لتوكيل مهمة لعضو بموعد محدد. المتأخرة تُعلَّم بالأحمر.':'هنا مهام لجنتك. مهمتك أنت تغيّر حالتها من القائمة بجانبها: لم تبدأ، قيد التنفيذ، منجزة.'],
+  ['meet','الاجتماعات والمحاضر',m?'سجّل الاجتماع، وبعد انعقاده اكتب المحضر والقرارات في النموذج نفسه.':'مواعيد اجتماعات لجنتك ومحاضرها بعد توثيقها.'],
+  ['crit','المتطلبات',m?'غيّر حالة كل متطلب واكتب قيمة المؤشر. التفاصيل والأدلة في تبويب «المعايير» أعلى الصفحة.':'متطلبات لجنتك وحالة كل واحد منها.'],
+  ['ideas','الاقتراحات',m?'اقتراحات الأهالي والأعضاء تصل هنا حسب اللجنة. حدّد الأولوية وحوّل المقبول إلى مهمة.':'اضغط «＋ اقتراح جديد» لإرسال اقتراحك إلى اللجنة المختصة.'],
+  ...(m?[['users','الأعضاء','طلبات الانضمام تظهر هنا. اضغط «اعتماد» ليدخل العضو، والإدارة تحدد الدور واللجنة.']]:[])]}
+function ptour(i){const S=ptourSteps();let c=$('#ptour');try{localStorage.setItem('faiha-panel-tour','1')}catch(e){}if(i>=S.length){if(c)c.remove();try{localStorage.setItem('faiha-panel-tour','1')}catch(e){}tab='home';shell();return}
+  const [k,t,d]=S[i];tab=k;F={u:'',st:'',q:''};shell();c=el('div');{c.id='ptour';c.setAttribute('role','dialog');c.setAttribute('aria-live','polite');A.append(c)}c.innerHTML='';
+  const nb=el('button','btn p',i===S.length-1?'تم':'التالي'),sk=el('button','btn','تخطي'),r=el('div','bar');nb.type=sk.type='button';nb.onclick=()=>ptour(i+1);sk.onclick=()=>ptour(S.length);r.style.margin='8px 0 0';r.append(el('span','sp'),sk,nb);
+  c.append(el('small',null,(i+1)+' / '+S.length),el('h4',null,t),el('p',null,d),r);const b=document.querySelector('nav.tabs button[aria-current]');if(b)b.scrollIntoView({block:'nearest',inline:'center'})}
+
 /* ---------- التشغيل ---------- */
 (async()=>{if(!window.FB_CONFIG&&!DEMO){vSetup();return}
   try{api=await makeApi()}catch(e){A.append(el('div','empty','تعذر تحميل البوابة. تأكد من الاتصال وحدّث الصفحة.'));return}
   $('#out').onclick=()=>api.logout();
   api.onAuth(async u=>{me=u;if(!u){if(EMBED){try{parent.location.replace('portal.html')}catch(e){}return}vAuth('in');return}if(u.status!=='active'){$('#me').hidden=false;$('#me-t').textContent=u.name||u.email||'';vPending();return}
     if(!EMBED&&!api.demo){location.replace('members.html#panel');return}
-    A.innerHTML='';A.append(el('div','empty','جارٍ التحميل…'));try{await loadAll();shell()}catch(e){A.innerHTML='';A.append(el('div','empty',emsg(e)))}})})();
+    A.innerHTML='';A.append(el('div','empty','جارٍ التحميل…'));try{await loadAll();shell();let seen='1';try{seen=localStorage.getItem('faiha-panel-tour')}catch(e){}if(!seen&&!window.__NOTOUR)ptour(0)}catch(e){A.innerHTML='';A.append(el('div','empty',emsg(e)))}})})();
 </script>
 </body>
 </html>
